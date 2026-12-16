@@ -90,6 +90,10 @@ to a province by hand in `MANUAL_GROUP` in `tools/build_plugin.py`.
 - `tools/scan_travel.py`, `tools/locate_guides.py`: diagnostic scans of a load order
 - `tools/tes3.py`: minimal reader/writer for Morrowind plugin files
 
+## License
+[MIT](LICENSE). You're free to use, modify and redistribute this mod, including in modlists and
+patches, as long as the license notice is kept.
+
 ## Credits
 Hall locations come from the guild guide data of Morrowind, Tamriel Rebuilt, Project Cyrodiil,
 Skyrim: Home of the Nords, Into the Abyss and New Windhelm. Thanks to their authors.
