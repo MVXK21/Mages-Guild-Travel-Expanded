@@ -1,0 +1,3 @@
+PLAYER: scripts/MagesGuildTravelExpanded/player.lua
+GLOBAL: scripts/MagesGuildTravelExpanded/global.lua
+CUSTOM: scripts/MagesGuildTravelExpanded/follower.lua

@@ -1,0 +1,9 @@
+# Generated per load order / release artifacts
+build/
+release/
+guide_locations.json
+travel_npcs.txt
+
+# Python
+__pycache__/
+*.pyc

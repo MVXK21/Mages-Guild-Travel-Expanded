@@ -1,0 +1,22 @@
+pageName: "Mages Guild Travel Expanded"
+pageDescription: "Guild guides can teleport you to every Mages Guild hall in their province."
+groupName: "Settings"
+
+enabledName: "Enable expanded guild travel"
+enabledDescription: "When off, guild guides use their original vanilla travel lists and prices."
+
+priceModeName: "Travel cost"
+priceModeDescription: "Vanilla: the game's normal guild price (affected by Mercantile, disposition and companions).\nFixed: the amount below for every trip.\nFree: no charge."
+vanilla: "Vanilla"
+fixed: "Fixed price"
+free: "Free"
+
+fixedPriceName: "Fixed price (gold)"
+fixedPriceDescription: "Cost of one trip when Travel cost is set to Fixed price. Companions travel at no extra charge."
+
+windowTitle: "Guild Travel"
+yourGold: "Your gold"
+gold: "gold"
+cancel: "Cancel"
+noDestinations: "No other guild halls in this province."
+notEnoughGold: "You do not have enough gold."
