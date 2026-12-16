@@ -7,6 +7,7 @@ local self = require('openmw.self')
 local storage = require('openmw.storage')
 local async = require('openmw.async')
 local input = require('openmw.input')
+local ambient = require('openmw.ambient')
 local I = require('openmw.interfaces')
 
 local HALLS = require('scripts.MagesGuildTravelExpanded.halls')
@@ -333,6 +334,7 @@ local function travelTo(hall, price)
     if playerGold() < price then return end
     closeWindow()
     I.UI.setMode() -- leave dialogue entirely, like vanilla travel
+    pcall(ambient.playSound, 'mysticism cast') -- the engine's guild-travel sound
     local travel = { player = self.object, guide = guide, price = price, hall = hall }
     lockControls(true)
     local ok, err = pcall(function()

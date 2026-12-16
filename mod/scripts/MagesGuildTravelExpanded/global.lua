@@ -9,6 +9,10 @@ local FOLLOWER_SCRIPT = 'scripts/MagesGuildTravelExpanded/follower.lua'
 local followers = {}
 -- travels waiting for follower answers before teleporting
 local pending = {}
+-- actors carrying the follower script: [actorId] = { actor = ..., frames = ... }.
+-- The script is removed once its answer is in, so it doesn't stay in the save.
+local attached = {}
+local CLEANUP_FRAMES = 10 -- longer than the 3-frame wait before teleporting
 
 local function findFollowers(data)
     local player = data.player
@@ -19,6 +23,8 @@ local function findFollowers(data)
             if not actor:hasScript(FOLLOWER_SCRIPT) then
                 actor:addScript(FOLLOWER_SCRIPT)
             end
+            -- Tracked even if already attached (e.g. by version 1.0.0) so it gets removed too.
+            attached[actor.id] = { actor = actor, frames = CLEANUP_FRAMES }
             actor:sendEvent('MGTE_QueryFollower', { player = player })
             any = true
         end
@@ -73,18 +79,37 @@ local function doTeleport(p)
     p.player:teleport(hall.name, pos, { rotation = rot })
 end
 
-local function onUpdate()
-    if #pending == 0 then return end
-    local remaining = {}
-    for _, p in ipairs(pending) do
-        p.frames = p.frames - 1
-        if p.frames <= 0 then
-            doTeleport(p)
-        else
-            remaining[#remaining + 1] = p
+local function removeFollowerScripts()
+    for id, entry in pairs(attached) do
+        entry.frames = entry.frames - 1
+        if entry.frames <= 0 then
+            attached[id] = nil
+            local actor = entry.actor
+            pcall(function()
+                if actor:isValid() and actor:hasScript(FOLLOWER_SCRIPT) then
+                    actor:removeScript(FOLLOWER_SCRIPT)
+                end
+            end)
         end
     end
-    pending = remaining
+end
+
+local function onUpdate()
+    if #pending > 0 then
+        local remaining = {}
+        for _, p in ipairs(pending) do
+            p.frames = p.frames - 1
+            if p.frames <= 0 then
+                doTeleport(p)
+            else
+                remaining[#remaining + 1] = p
+            end
+        end
+        pending = remaining
+    end
+    if next(attached) then
+        removeFollowerScripts()
+    end
 end
 
 -- Report which halls actually exist in this load order (e.g. a hall from a mod the
